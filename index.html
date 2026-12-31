@@ -91,7 +91,7 @@ a.rating:focus-visible,.proof-link:focus-visible,.reviews-link:focus-visible{out
 @media (prefers-reduced-motion:reduce){a.rating{transition:none}}
 .hero h1{font-size:clamp(2.15rem,5.2vw,3.9rem);line-height:1.14;margin:0 0 22px;letter-spacing:.002em}
 .hero h1 em{font-style:normal;color:var(--gold-light)}
-.hero .sub{font-size:1.12rem;color:#dbe8f3;margin:0 0 36px;font-weight:600;letter-spacing:.02em}
+.hero #exp-count,.exp-count{font:inherit;letter-spacing:inherit}.sub{font-size:1.12rem;color:#dbe8f3;margin:0 0 36px;font-weight:600;letter-spacing:.02em}
 .cta-row{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;border-radius:999px;padding:17px 32px;font-size:1.05rem;min-height:56px;border:2px solid transparent;cursor:pointer;font-family:inherit;justify-content:center}
 .btn-gold{background:var(--gold);color:#fff}
@@ -706,7 +706,7 @@ body.popup-open{overflow:hidden}
   <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" tabindex="-1">
     <button class="popup-close" id="popup-close" type="button" aria-label="Fermer la fenêtre">×</button>
     <p class="popup-kicker">Estimation offerte</p>
-    <h2 id="popup-title">Laissez-nous vous rappeler.</h2>
+    <h2 id="popup-title">Et si on vous rappelait ?</h2>
     <p class="popup-lead">Veuillez laisser vos coordonnées pour être recontacté.</p>
     <form id="popup-form" novalidate>
       <label for="p-nom">Votre nom</label>
@@ -898,19 +898,6 @@ body.popup-open{overflow:hidden}
       popupStep += 1;
       popupDelay = popupStep < popupDelays.length ? popupDelays[popupStep] : 1200000;
       schedulePopup();
-  /* Compteur animé : 1, 2, 3 … jusqu'à 12 ans d'expérience. */
-  (function(){
-    var els = document.querySelectorAll('#exp-count, .exp-count');
-    if (!els.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var n = 1;
-    els.forEach(function(el){ el.textContent = n; });
-    var timer = setInterval(function(){
-      n += 1;
-      els.forEach(function(el){ el.textContent = n; });
-      if (n >= 12) clearInterval(timer);
-    }, 140);
-  })();
 
     }
   }
